@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cs25vu0ulk3xb"]
+
+[ext_resource type="Script" uid="uid://p56s1hfjnjyi" path="res://scenes/intro.gd" id="1_i2l1n"]
+[ext_resource type="Texture2D" uid="uid://du0q6bris3xoh" path="res://assets/ui/backgroundsponge.png" id="1_yjqpq"]
+[ext_resource type="Texture2D" uid="uid://cmpq4bck11efn" path="res://assets/fish/spongebob_wave.png" id="2_4bx60"]
+[ext_resource type="AudioStream" uid="uid://b6555hw01ng2a" path="res://assets/sounds/intro_voice.mp3" id="3_4bx60"]
+[ext_resource type="Texture2D" uid="uid://crh47ivb68xot" path="res://assets/ui/bubble.png" id="5_wfs7u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2l1n"]
+atlas = ExtResource("2_4bx60")
+region = Rect2(0, 0, 256, 576)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfs7u"]
+atlas = ExtResource("2_4bx60")
+region = Rect2(256, 0, 256, 576)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nua4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2l1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfs7u")
+}],
+"loop": 1,
+"name": &"wave",
+"speed": 1.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nua4d"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nua4d"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(640, 10, 0)
+direction = Vector3(1, -1, 0)
+spread = 10.941
+initial_velocity_min = 250.0
+initial_velocity_max = 450.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 2.0
+
+[node name="intro" type="Node2D" unique_id=1603600952]
+script = ExtResource("1_i2l1n")
+
+[node name="Backgroundsponge" type="Sprite2D" parent="." unique_id=662617144]
+position = Vector2(-1.0000014, -4.7683716e-07)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_yjqpq")
+centered = false
+
+[node name="spongebob" type="AnimatedSprite2D" parent="Backgroundsponge" unique_id=1156799108]
+position = Vector2(650, 750)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_nua4d")
+animation = &"wave"
+
+[node name="SpeechBubble" type="Panel" parent="." unique_id=481265667]
+visible = false
+offset_left = 116.0
+offset_top = 43.0
+offset_right = 765.0
+offset_bottom = 208.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nua4d")
+
+[node name="DialogLabel" type="Label" parent="SpeechBubble" unique_id=170272785]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 9.0
+offset_right = 636.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Hello everyone!
+Welcome to my underwater adventure!
+Are you ready to play with Fawzy?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntroVoice" type="AudioStreamPlayer" parent="." unique_id=2096787799]
+stream = ExtResource("3_4bx60")
+
+[node name="Bubbles" type="GPUParticles2D" parent="." unique_id=887182605]
+z_index = 10
+position = Vector2(640, 780)
+emitting = false
+amount = 500
+texture = ExtResource("5_wfs7u")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_nua4d")
+
+[node name="Control" type="Control" parent="." unique_id=1895534027]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 314.0
+offset_top = 309.0
+offset_right = 460.0
+offset_bottom = 394.0
+mouse_default_cursor_shape = 2
+
+[connection signal="mouse_entered" from="Control" to="." method="_on_control_mouse_entered"]
